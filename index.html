@@ -73,8 +73,8 @@
   .btn-primary:active{ background:var(--btn-press); }
   .btn-pill:focus-visible{ outline:2px solid var(--primary); outline-offset:3px; }
 
-  /* 入口圖示：每排三個；新增頁面時由登記表（src/center/registry.js）自動長出來，超過三個會自動換排 */
-  .entries{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:.5rem; row-gap:1.25rem; max-width:24rem; margin-left:auto; margin-right:auto; }
+  /* 入口圖示：每排四個；新增頁面時由登記表（src/center/registry.js）自動長出來，超過四個會自動換排 */
+  .entries{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:.5rem; row-gap:1.25rem; max-width:24rem; margin-left:auto; margin-right:auto; }
   @media (min-width:640px){ .entries{ column-gap:1.5rem; max-width:28rem; } }
   .entry{ display:flex; flex-direction:column; align-items:center; gap:.5rem; min-width:0; }
   .entry-icon{ width:2.25rem; height:2.25rem; color:#8806ce; transition:transform .2s ease; }
