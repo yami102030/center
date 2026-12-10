@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- TBC ONE 最新消息 — 由原始碼打包（src/center/news），勿手動修改 -->
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>最新消息</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="../management/tbc-config.js"></script>
+<style>
+  /* TBC 會友端共用樣式：色彩、深色模式、字體大小、基本重設（全站只有這一份，改這裡所有會友端頁面一起更新） */
+  :root{
+  --btn:#334155; --btn-hover:#1e293b; --btn-press:#0f172a; --on-btn:#ffffff;
+ --bg:#ffffff; --card:#f7f9fa; --text:#262626; --sub:#595959; --mute:#8c8c8c; --border:#e8e8e8;
+         --primary:#8806ce; --primary-hover:#7205ad; --primary-tint:#f7eefc; --primary-ink:#5c048c;
+         --good:#8806ce; --adhoc:#f5f5f0; --busy:#c9c9c9; --bad:#d4380d; --bad-bg:#fff1f0; --green:#1f7a45; --green-bg:#e8f6ee; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+  --btn:#f1f5f9; --btn-hover:#e2e8f0; --btn-press:#cbd5e1; --on-btn:#0b1120;
+ --bg:#0b1120; --card:#1e293b; --text:#f1f5f9; --sub:#94a3b8; --mute:#64748b; --border:#334155;
+      --adhoc:#33361a; --busy:#475569; --primary-tint:#3a1a4d; --primary-ink:#e6c9f6; --good:#d9afef; --bad:#ff7a45; --bad-bg:#3a1d17; --green:#6fd09a; --green-bg:#14301f; }
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:var(--bg); color:var(--text); font-family:'Open Sans','Noto Sans TC',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+        font-size:var(--fs,15px); letter-spacing:0; -webkit-tap-highlight-color:transparent;
+        padding-bottom:env(safe-area-inset-bottom,0px); }
+  button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
+  input,select,textarea{ font:inherit; font-size:16px; color:var(--text); }
+  svg{ display:block; flex:none; }
+  .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  :root{ --fs:15px; --hov:#f4f4f5; --hov-soft:#fafafa; --menu-ink:#52525b; --menu-ink-hi:#18181b; --menu-line:#f4f4f5; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --btn:#f1f5f9; --btn-hover:#e2e8f0; --btn-press:#cbd5e1; --on-btn:#0b1120;
+ --hov:#334155; --hov-soft:#273449; --menu-ink:#94a3b8; --menu-ink-hi:#f1f5f9; --menu-line:#334155; } }
+
+  .top{ background:var(--primary); color:#fff; display:flex; align-items:center; gap:8px; padding:14px 16px; font-size:18px; font-weight:600; padding-top:calc(14px + env(safe-area-inset-top,0px)); }
+  .top a{ color:#fff; display:flex; align-items:center; text-decoration:none; }
+  main{ max-width:672px; margin:0 auto; padding:16px; }
+  .day{ background:var(--card,#fff); border-radius:12px; margin-bottom:12px; overflow:hidden; border:1px solid rgba(0,0,0,.06); }
+  .day h2{ margin:0; padding:10px 16px; font-size:.9em; font-weight:600; color:var(--primary); background:rgba(0,0,0,.03); }
+  .item{ padding:12px 16px; border-top:1px solid rgba(0,0,0,.06); }
+  .item:first-of-type{ border-top:0; }
+  .item .t{ font-weight:600; word-break:break-word; }
+  .item .m{ margin-top:2px; font-size:.85em; opacity:.7; }
+  .item .n{ margin-top:4px; font-size:.9em; white-space:pre-wrap; word-break:break-word; }
+  .empty{ text-align:center; padding:48px 0; opacity:.6; }
+</style>
+</head>
+<body>
+<header class="top"><a href="./index.html" id="back" aria-label="回首頁"></a><span>最新消息</span></header>
+<main id="main">載入中…</main>
+<script type="module">
+var b="tbc_fontsize";var l=[{id:"sm",px:13,btn:9,label:"小字"},{id:"md",px:15,btn:13,label:"標準字"},{id:"lg",px:18,btn:18,label:"大字"}],g=t=>l.some(e=>e.id===t),f=(t=[])=>{try{let e=localStorage.getItem(b);if(g(e))return e;for(let o of t){let a=localStorage.getItem(o);if(g(a))return a}}catch{}return"md"};var h=t=>{let e=l.find(o=>o.id===t)||l[1];return document.documentElement.style.setProperty("--fs",e.px+"px"),e};import{createClient as x}from"https://esm.sh/@supabase/supabase-js@2.45.4";var u=()=>{let{SUPABASE_URL:t,SUPABASE_KEY:e}=window.TBC_CONFIG;return x(t,e)};var v={left:'<path d="m15 18-6-6 6-6"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',home:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',hand:'<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',calendar:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',flame:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',sparkle:'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',usercheck:'<path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>',folder:'<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',star:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',cap:'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',eye:'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',eyeoff:'<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',alert:'<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>'},s=(t,e=20,o={})=>`<svg${e?` width="${e}" height="${e}"`:""} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${o.sw||2}" stroke-linecap="round" stroke-linejoin="round"${o.cls?` class="${o.cls}"`:""} aria-hidden="true">${v[t]||""}</svg>`,i=t=>String(t??"").replace(/[&<>"']/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[e]);var y=u();h(f());document.getElementById("back").innerHTML=s("left",22);var w=["日","一","二","三","四","五","六"],c=t=>t?String(t).slice(0,5):"",k=(t,e)=>{let o=r=>`${+r.slice(5,7)}/${+r.slice(8,10)}`,a=r=>w[new Date(Date.UTC(+r.slice(0,4),+r.slice(5,7)-1,+r.slice(8,10))).getUTCDay()];return!e||t===e?`${o(t)}（${a(t)}）`:`${o(t)}–${o(e)}`},d=document.getElementById("main");async function S(){let{data:t,error:e}=await y.rpc("news_list");if(e)d.innerHTML='<div class="empty">讀取失敗，請稍後再試</div>';else if(!t||!t.length)d.innerHTML='<div class="empty">本週沒有最新消息</div>';else{let o=new Map;t.forEach(a=>{(o.get(a.news_date)||o.set(a.news_date,[]).get(a.news_date)).push(a)}),d.innerHTML=[...o.entries()].sort((a,r)=>a[0].localeCompare(r[0])).map(([a,r])=>{let m=r.map(n=>{let p=[n.start_time?n.end_time?`${c(n.start_time)}–${c(n.end_time)}`:c(n.start_time):"",n.place].filter(Boolean).join("　");return`<div class="item"><div class="t">${i(n.title)}</div>${p?`<div class="m">${i(p)}</div>`:""}${n.note?`<div class="n">${i(n.note)}</div>`:""}</div>`}).join("");return`<section class="day"><h2>${i(k(a,a))}</h2>${m}</section>`}).join("")}}S();
+
+</script>
+</body>
+</html>
